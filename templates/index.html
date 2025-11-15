@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sanket</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -194,27 +195,272 @@
             font-size: 1.1rem;
         }
 
-        /* Listening Status */
-        .listening-status {
+        /* Enhanced Audio Feedback Interface */
+        .audio-feedback {
             position: fixed;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            background: rgba(159, 122, 234, 0.95);
-            color: white;
-            padding: 20px 40px;
-            border-radius: 12px;
-            font-size: 1.2rem;
-            font-weight: 600;
+            background: rgba(26, 32, 44, 0.98);
+            border: 2px solid #9f7aea;
+            border-radius: 16px;
+            padding: 30px;
             z-index: 2000;
             display: none;
-            animation: pulse 1.5s infinite;
-            box-shadow: 0 10px 30px rgba(159, 122, 234, 0.4);
+            box-shadow: 0 20px 50px rgba(159, 122, 234, 0.4);
+            backdrop-filter: blur(20px);
+            text-align: center;
+            min-width: 350px;
         }
 
-        @keyframes pulse {
-            0%, 100% { transform: translate(-50%, -50%) scale(1); }
-            50% { transform: translate(-50%, -50%) scale(1.05); }
+        .audio-feedback.show {
+            display: block;
+            animation: slideInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideInUp {
+            from { transform: translate(-50%, 20px); opacity: 0; }
+            to { transform: translate(-50%, -50%); opacity: 1; }
+        }
+
+        .status-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #9f7aea;
+            animation: pulse 2s infinite;
+        }
+
+        .status-icon.listening {
+            color: #48bb78;
+            animation: pulseGreen 1.5s infinite;
+        }
+
+        .status-icon.processing {
+            color: #ed8936;
+            animation: spin 1s linear infinite;
+        }
+
+        .status-icon.error {
+            color: #f56565;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes pulseGreen {
+            0%, 100% { transform: scale(1); color: #48bb78; }
+            50% { transform: scale(1.1); color: #68d391; }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .status-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #f8fafc;
+        }
+
+        .status-subtitle {
+            font-size: 0.95rem;
+            color: #a0aec0;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        /* Audio Level Indicator */
+        .audio-level-container {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(159, 122, 234, 0.1);
+            border-radius: 8px;
+            border: 1px solid rgba(159, 122, 234, 0.3);
+        }
+
+        .audio-level-label {
+            font-size: 0.85rem;
+            color: #9f7aea;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .audio-level-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(159, 122, 234, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .audio-level-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #48bb78, #68d391, #9f7aea);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.1s ease;
+            position: relative;
+        }
+
+        .audio-level-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -10px;
+            width: 10px;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6));
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* Progress Steps */
+        .progress-steps {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(56, 178, 172, 0.1);
+            border-radius: 8px;
+            border: 1px solid rgba(56, 178, 172, 0.3);
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            min-width: 60px;
+        }
+
+        .step-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(160, 174, 192, 0.3);
+            color: #a0aec0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .step-circle.active {
+            background: #9f7aea;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .step-circle.completed {
+            background: #48bb78;
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.75rem;
+            color: #a0aec0;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .step-label.active {
+            color: #9f7aea;
+            font-weight: 600;
+        }
+
+        .step-label.completed {
+            color: #48bb78;
+        }
+
+        /* Tips and Guidance */
+        .audio-tips {
+            background: rgba(72, 187, 120, 0.1);
+            border: 1px solid rgba(72, 187, 120, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .tips-title {
+            color: #48bb78;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tips-list {
+            font-size: 0.85rem;
+            color: #a0aec0;
+            line-height: 1.4;
+        }
+
+        .tip-item {
+            margin-bottom: 4px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .tip-item::before {
+            content: '•';
+            color: #48bb78;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Enhanced button animations */
+        .btn.recording {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            animation: recordingPulse 2s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes recordingPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 4px 15px rgba(72, 187, 120, 0.35); }
+            50% { transform: scale(1.02); box-shadow: 0 6px 20px rgba(72, 187, 120, 0.5); }
+        }
+
+        .btn.processing {
+            background: linear-gradient(135deg, #ed8936, #dd6b20);
+            pointer-events: none;
+        }
+
+        .close-feedback {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #a0aec0;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .close-feedback:hover {
+            color: #f56565;
+            background: rgba(245, 101, 101, 0.1);
         }
 
         .content-grid {
@@ -341,6 +587,50 @@
         .empty-state p {
             font-size: 1rem;
             margin: 0;
+        }
+
+        .supported-langs {
+            font-size: 0.875rem !important;
+            color: #a0aec0 !important;
+            margin-top: 10px !important;
+        }
+
+        .language-badge {
+            background: linear-gradient(135deg, #38b2ac, #319795);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .translations-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .translation-item {
+            background: rgba(56, 178, 172, 0.1);
+            border: 1px solid rgba(56, 178, 172, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .translation-item:hover {
+            background: rgba(56, 178, 172, 0.15);
+            border-color: #38b2ac;
+            transform: translateY(-2px);
+        }
+
+        .translation-item strong {
+            color: #38b2ac;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
         }
 
         .feature-badges {
@@ -719,15 +1009,66 @@
         </div>
     </nav>
 
-    <!-- Listening Status -->
-    <div class="listening-status" id="listeningStatus">
-        <i class="fas fa-microphone"></i> LISTENING...
+    <!-- Enhanced Audio Feedback Interface -->
+    <div class="audio-feedback" id="audioFeedback">
+        <button class="close-feedback" onclick="hideAudioFeedback()">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <div class="status-icon" id="statusIcon">
+            <i class="fas fa-microphone"></i>
+        </div>
+        
+        <div class="status-text" id="statusText">Preparing to Listen</div>
+        <div class="status-subtitle" id="statusSubtitle">Please speak clearly when ready</div>
+        
+        <!-- Progress Steps -->
+        <div class="progress-steps">
+            <div class="progress-step">
+                <div class="step-circle" id="step1">1</div>
+                <div class="step-label" id="stepLabel1">Capture</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-circle" id="step2">2</div>
+                <div class="step-label" id="stepLabel2">Process</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-circle" id="step3">3</div>
+                <div class="step-label" id="stepLabel3">Translate</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-circle" id="step4">4</div>
+                <div class="step-label" id="stepLabel4">Display</div>
+            </div>
+        </div>
+        
+        <!-- Audio Level Indicator -->
+        <div class="audio-level-container" id="audioLevelContainer" style="display: none;">
+            <div class="audio-level-label">Audio Level</div>
+            <div class="audio-level-bar">
+                <div class="audio-level-fill" id="audioLevelFill"></div>
+            </div>
+        </div>
+        
+        <!-- Tips for Better Recognition -->
+        <div class="audio-tips" id="audioTips">
+            <div class="tips-title">
+                <i class="fas fa-lightbulb"></i>
+                Tips for Complete Sentence Recognition
+            </div>
+            <div class="tips-list">
+                <div class="tip-item">Speak your complete sentence - system waits up to 18 seconds</div>
+                <div class="tip-item">Natural pace is fine - no need to rush</div>
+                <div class="tip-item">Pause 1-2 seconds at the end to signal completion</div>
+                <div class="tip-item">Ensure quiet environment for best results</div>
+            </div>
+        </div>
     </div>
 
     <div id="home" class="header">
         <div class="header-content">
             <h1><i class="fas fa-hands"></i>Sanket</h1>
-            <p class="subtitle">Professional Speech to Sign Language Translation</p>
+            <p class="subtitle">Multi-Language Speech to Sign Language Translation</p>
         </div>
     </div>
 
@@ -744,7 +1085,7 @@
                 <div class="feature-badges">
                     <span class="badge">
                         <i class="fas fa-language"></i>
-                        Dual-Language Support
+                        Multi-Language Support
                     </span>
                     <span class="badge">
                         <i class="fas fa-bolt"></i>
@@ -767,28 +1108,8 @@
                         {% if gif_path %}
                             <img src="{{ url_for('static', filename=gif_path) }}" alt="Sign Language Gesture">
                         {% elif alphabet_paths %}
-                            <img id="sequenceImg" src="" alt="Sign Language Letter">
-                            <script>
-                                const imgList = [
-                                    {% for img in alphabet_paths %}
-                                        "{{ url_for('static', filename=img) }}",
-                                    {% endfor %}
-                                ];
-                                let idx = 0;
-                                const imgTag = document.getElementById("sequenceImg");
-
-                                function showNextLetter() {
-                                    if (idx < imgList.length) {
-                                        imgTag.src = imgList[idx];
-                                        idx++;
-                                        setTimeout(showNextLetter, 800);
-                                    }
-                                }
-
-                                if (imgList.length > 0) {
-                                    showNextLetter();
-                                }
-                            </script>
+                            <img id="sequenceImg" src="" alt="Sign Language Letter" 
+                                 data-images="{% for img in alphabet_paths %}{{ url_for('static', filename=img) }}{% if not loop.last %},{% endif %}{% endfor %}">
                         {% else %}
                             <div class="empty-state">
                                 <i class="fas fa-play-circle"></i>
@@ -804,17 +1125,63 @@
                         <h3>Translation Output</h3>
                     </div>
                     <div id="resultBox">
-                        {% if hindi or english %}
-                            {% if hindi %}
-                                <p><strong>Hindi:</strong> {{ hindi }}</p>
+                        {% if english or hindi or kannada or telugu or tamil or marathi %}
+                            {% if detected_language %}
+                                <p><strong>🎯 Detected Language:</strong> 
+                                    <span class="language-badge">
+                                        {% if detected_language == 'en' %}English
+                                        {% elif detected_language == 'hi' %}Hindi (हिंदी)
+                                        {% elif detected_language == 'kn' %}Kannada (ಕನ್ನಡ)
+                                        {% elif detected_language == 'te' %}Telugu (తెలుగు)
+                                        {% elif detected_language == 'ta' %}Tamil (தமிழ்)
+                                        {% elif detected_language == 'mr' %}Marathi (मराठी)
+                                        {% else %}{{ detected_language }}
+                                        {% endif %}
+                                    </span>
+                                </p>
                             {% endif %}
-                            {% if english %}
-                                <p><strong>English:</strong> {{ english }}</p>
+                            
+                            {% if original_text %}
+                                <p><strong>🎤 Original:</strong> {{ original_text }}</p>
                             {% endif %}
+                            
+                            <div class="translations-grid">
+                                {% if english %}
+                                    <div class="translation-item">
+                                        <strong>🇬🇧 English:</strong> {{ english }}
+                                    </div>
+                                {% endif %}
+                                {% if hindi %}
+                                    <div class="translation-item">
+                                        <strong>🇮🇳 हिंदी:</strong> {{ hindi }}
+                                    </div>
+                                {% endif %}
+                                {% if kannada %}
+                                    <div class="translation-item">
+                                        <strong>🇮🇳 ಕನ್ನಡ:</strong> {{ kannada }}
+                                    </div>
+                                {% endif %}
+                                {% if telugu %}
+                                    <div class="translation-item">
+                                        <strong>🇮🇳 తెలుగు:</strong> {{ telugu }}
+                                    </div>
+                                {% endif %}
+                                {% if tamil %}
+                                    <div class="translation-item">
+                                        <strong>🇮🇳 தமிழ்:</strong> {{ tamil }}
+                                    </div>
+                                {% endif %}
+                                {% if marathi %}
+                                    <div class="translation-item">
+                                        <strong>🇮🇳 मराठी:</strong> {{ marathi }}
+                                    </div>
+                                {% endif %}
+                            </div>
                         {% else %}
                             <div class="empty-state">
                                 <i class="fas fa-comments"></i>
-                                <p>Translated text will be displayed here</p>
+                                <p>Speak in any Indian language - translations will appear here</p>
+                                <p class="supported-langs">Supported: English, हिंदी, ಕನ್ನಡ, తెలుగు, தமிழ், मराठी</p>
                             </div>
                         {% endif %}
                     </div>
@@ -841,7 +1208,7 @@
                         <i class="fas fa-volume-up"></i>
                     </div>
                     <h3>Step 2: Speak Clearly</h3>
-                    <p>Speak clearly and at a normal pace. The system supports both English and Hindi languages for translation.</p>
+                    <p>Speak clearly and at a normal pace. The system supports multiple Indian languages including English, Hindi, Kannada, Telugu, Tamil, and Marathi.</p>
                 </div>
                 <div class="instruction-card">
                     <div class="instruction-icon">
@@ -857,40 +1224,32 @@
         <div id="about" class="about-section">
             <div class="about-header">
                 <h2>Team Sanket</h2>
-                <p>Passionate developers and researchers working to bridge communication gaps through innovative technology</p>
+                <p>Passionate developers and researchers working to bridge communication gaps through innovative speech-to-sign language technology</p>
             </div>
             <div class="team-grid">
                 <div class="team-card">
                     <div class="member-avatar">
-                        <!-- Replace with your image path -->
-                        <img src="{{ url_for('static', filename='../static/archive/aditya.jpg') }}" alt="Aditya Raj">
+                        <img src="{{ url_for('static', filename='archive/Appaji.jpg') }}" alt="Appaji B">
                     </div>
-                    <h3>Aditya Raj</h3>
-                    <p>Specializes in AI and machine learning technologies. Passionate about creating accessible solutions for the deaf community.</p>
+                    <h3>Appaji B</h3>
                 </div>
                 <div class="team-card">
                     <div class="member-avatar">
-                        <!-- Replace with your image path -->
-                        <img src="{{ url_for('static', filename='../static/archive/maxson.jpg') }}" alt="Maxson Mathew">
+                        <img src="{{ url_for('static', filename='archive/Sushrut.jpg') }}" alt="Sushrut Vagga">
                     </div>
-                    <h3>Maxson Mathew</h3>
-                    <p>Focuses on creating intuitive and beautiful user experiences. Expert in accessibility design and user-centered design principles.</p>
+                    <h3>Sushrut Vagga</h3>
                 </div>
                 <div class="team-card">
                     <div class="member-avatar">
-                        <!-- Replace with your image path -->
-                        <img src="{{ url_for('static', filename='../static/archive/mayur.jpg') }}" alt="Mayur">
+                        <img src="{{ url_for('static', filename='archive/charan.jpg') }}" alt="Charan Naik">
                     </div>
-                    <h3>Mayur</h3>
-                    <p>Handles server architecture and API development. Ensures robust and scalable backend systems for real-time processing.</p>
+                    <h3>Charan Naik</h3>
                 </div>
                 <div class="team-card">
                     <div class="member-avatar">
-                        <!-- Replace with your image path -->
-                        <img src="{{ url_for('static', filename='../static/archive/nupreeth.jpg') }}" alt="Nupreeth Mandappa KV">
+                        <img src="{{ url_for('static', filename='archive/bhargav.jpg') }}" alt="BhargavReddy">
                     </div>
-                    <h3>Nupreeth Mandappa KV</h3>
-                    <p>Conducts research on sign language linguistics and translation accuracy. Works on improving the system's understanding of regional variations.</p>
+                    <h3>BhargavReddy</h3>
                 </div>
             </div>
         </div>
@@ -943,10 +1302,154 @@
     </footer>
 
     <script>
-        function showListening() {
-            document.getElementById('listeningStatus').style.display = 'block';
+        let currentStep = 1;
+        let audioLevelInterval;
+        
+        function showAudioFeedback() {
+            const feedback = document.getElementById('audioFeedback');
+            const btn = document.querySelector('.btn');
+            
+            feedback.classList.add('show');
+            btn.classList.add('recording');
+            btn.innerHTML = '<i class="fas fa-stop"></i> Recording...';
+            
+            updateStatus('listening', '🎤 Listening...', 'Take your time - speak your complete sentence (up to 18 seconds)');
+            setActiveStep(1);
+            
+            // Start simulated audio level monitoring
+            startAudioLevelMonitoring();
+            
+            // Progress through steps with extended timing for complete sentences
+            setTimeout(() => {
+                setActiveStep(2);
+                updateStatus('processing', '🔄 Processing...', 'Converting speech to text');
+                stopAudioLevelMonitoring();
+            }, 8000);  // Extended to 8 seconds to account for longer recordings
+            
+            setTimeout(() => {
+                setActiveStep(3);
+                updateStatus('processing', '🌐 Translating...', 'Generating multi-language translations');
+            }, 12000);  // Extended timing
+            
+            setTimeout(() => {
+                setActiveStep(4);
+                updateStatus('processing', '🎬 Creating Signs...', 'Preparing visual sign language');
+            }, 15000);  // Extended timing
         }
-
+        
+        function hideAudioFeedback() {
+            const feedback = document.getElementById('audioFeedback');
+            const btn = document.querySelector('.btn');
+            
+            feedback.classList.remove('show');
+            btn.classList.remove('recording', 'processing');
+            btn.innerHTML = '<i class="fas fa-microphone"></i> Begin Translation';
+            
+            stopAudioLevelMonitoring();
+            resetProgress();
+        }
+        
+        function updateStatus(type, text, subtitle) {
+            const statusIcon = document.getElementById('statusIcon');
+            const statusText = document.getElementById('statusText');
+            const statusSubtitle = document.getElementById('statusSubtitle');
+            
+            // Remove existing classes
+            statusIcon.className = 'status-icon ' + type;
+            
+            // Update icon based on status
+            let iconClass = 'fas fa-microphone';
+            if (type === 'processing') iconClass = 'fas fa-cog';
+            if (type === 'error') iconClass = 'fas fa-exclamation-triangle';
+            if (type === 'success') iconClass = 'fas fa-check-circle';
+            
+            statusIcon.innerHTML = `<i class="${iconClass}"></i>`;
+            statusText.textContent = text;
+            statusSubtitle.textContent = subtitle;
+        }
+        
+        function setActiveStep(stepNum) {
+            // Reset all steps
+            for (let i = 1; i <= 4; i++) {
+                const circle = document.getElementById(`step${i}`);
+                const label = document.getElementById(`stepLabel${i}`);
+                
+                circle.classList.remove('active', 'completed');
+                label.classList.remove('active', 'completed');
+                
+                if (i < stepNum) {
+                    circle.classList.add('completed');
+                    label.classList.add('completed');
+                    circle.innerHTML = '<i class="fas fa-check"></i>';
+                } else if (i === stepNum) {
+                    circle.classList.add('active');
+                    label.classList.add('active');
+                    circle.textContent = i;
+                } else {
+                    circle.textContent = i;
+                }
+            }
+        }
+        
+        function startAudioLevelMonitoring() {
+            const container = document.getElementById('audioLevelContainer');
+            const fill = document.getElementById('audioLevelFill');
+            
+            container.style.display = 'block';
+            
+            // Simulate realistic audio level variations
+            audioLevelInterval = setInterval(() => {
+                // Generate realistic audio level (20-90%)
+                const baseLevel = 30 + (Math.sin(Date.now() / 1000) * 20);
+                const randomVariation = (Math.random() - 0.5) * 30;
+                const level = Math.max(10, Math.min(90, baseLevel + randomVariation));
+                
+                fill.style.width = level + '%';
+                
+                // Change color based on level
+                if (level > 70) {
+                    fill.style.background = 'linear-gradient(90deg, #48bb78, #68d391)';
+                } else if (level > 40) {
+                    fill.style.background = 'linear-gradient(90deg, #ed8936, #f6ad55)';
+                } else {
+                    fill.style.background = 'linear-gradient(90deg, #f56565, #fc8181)';
+                }
+            }, 100);
+        }
+        
+        function stopAudioLevelMonitoring() {
+            if (audioLevelInterval) {
+                clearInterval(audioLevelInterval);
+                audioLevelInterval = null;
+            }
+            
+            const container = document.getElementById('audioLevelContainer');
+            container.style.display = 'none';
+        }
+        
+        function resetProgress() {
+            currentStep = 1;
+            setActiveStep(1);
+            updateStatus('', '🎤 Ready to Listen', 'Click "Begin Translation" to start');
+        }
+        
+        // Enhanced form submission with audio feedback
+        function handleFormSubmit(event) {
+            showAudioFeedback();
+            // Form will continue with normal submission
+            return true;
+        }
+        
+        // Auto-hide feedback after successful completion
+        function checkForResults() {
+            const hasResults = document.getElementById('resultBox').innerHTML.trim() !== '';
+            if (hasResults) {
+                setTimeout(() => {
+                    hideAudioFeedback();
+                }, 2000);
+            }
+        }
+        
         // Smooth scrolling for navigation links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -960,14 +1463,72 @@
                 }
             });
         });
-
-        // Hide listening status after form submission
-        setTimeout(() => {
-            const listeningStatus = document.getElementById('listeningStatus');
-            if (listeningStatus.style.display === 'block') {
-                listeningStatus.style.display = 'none';
+        
+        // Enhanced keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Space bar to start/stop recording
+            if (e.code === 'Space' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+                e.preventDefault();
+                const feedback = document.getElementById('audioFeedback');
+                if (!feedback.classList.contains('show')) {
+                    document.querySelector('.btn').click();
+                } else {
+                    hideAudioFeedback();
+                }
             }
-        }, 5000);
+            
+            // Escape to close feedback
+            if (e.code === 'Escape') {
+                hideAudioFeedback();
+            }
+        });
+        
+        // Check for results when page loads (in case of redirect after processing)
+        document.addEventListener('DOMContentLoaded', function() {
+            checkForResults();
+            
+            // Add event listener to form
+            const form = document.querySelector('form');
+            if (form) {
+                form.addEventListener('submit', handleFormSubmit);
+            }
+        });
+        
+        // Handle alphabet sequence display
+        function initAlphabetSequence() {
+            const imgTag = document.getElementById("sequenceImg");
+            if (imgTag && imgTag.dataset.images) {
+                const imgList = imgTag.dataset.images.split(',');
+                let idx = 0;
+                
+                function showNextLetter() {
+                    if (idx < imgList.length) {
+                        imgTag.src = imgList[idx];
+                        idx++;
+                        setTimeout(showNextLetter, 800);
+                    }
+                }
+                
+                if (imgList.length > 0 && imgList[0].trim() !== '') {
+                    showNextLetter();
+                }
+            }
+        }
+        
+        // Initialize alphabet sequence when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initAlphabetSequence();
+        });
+
+        // Show helpful tips in console for developers
+        console.log('🎤 Sanket Speech-to-Sign Translator');
+        console.log('⌨️  Keyboard shortcuts:');
+        console.log('   Space - Start/Stop recording');
+        console.log('   Escape - Close feedback dialog');
+        console.log('💡 Tips for better accuracy:');
+        console.log('   • Speak clearly and at normal pace');
+        console.log('   • Use quiet environment');
+        console.log('   • Allow microphone permissions');
     </script>
 </body>
 </html>

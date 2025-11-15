@@ -1,0 +1,67 @@
+/* 
+ * Sanket - Speech to Sign Language Translator
+ * External CSS File
+ * 
+ * Note: Most styles are embedded in the HTML file.
+ * This file prevents 404 errors and can be used for additional styling.
+ */
+
+/* Additional utility classes */
+.text-center {
+    text-align: center;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+/* Additional responsive improvements */
+@media (max-width: 480px) {
+    .main-card {
+        margin: 10px;
+        padding: 20px;
+    }
+    
+    .section-card {
+        padding: 20px;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(26, 32, 44, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(159, 122, 234, 0.6);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(159, 122, 234, 0.8);
+}
+
+/* Print styles */
+@media print {
+    .navbar, .footer {
+        display: none;
+    }
+    
+    body {
+        background: white;
+        color: black;
+    }
+}

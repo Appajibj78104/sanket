@@ -1,6 +1,6 @@
-# SignBridge: Speech-to-Sign Language Translator
+# SignBridge: Multi-Language Speech-to-Sign Language Translator
 
-SignBridge is a Flask-based web application that translates spoken English or Hindi into Indian Sign Language (ISL). It utilizes speech recognition, multilingual translation, and visual rendering via sign GIFs and alphabet-based spellout to enhance communication accessibility.
+SignBridge is a Flask-based web application that translates spoken language from multiple Indian languages into Indian Sign Language (ISL). It supports **English, Hindi, Kannada, Telugu, Tamil, Marathi, Gujarati, Bengali, Punjabi, and Malayalam** with speech recognition, multilingual translation, and visual rendering via sign GIFs and alphabet-based spellout to enhance communication accessibility.
 
 
 <div align="center">
@@ -20,8 +20,9 @@ SignBridge is a Flask-based web application that translates spoken English or Hi
 ## 🚀 Features
 
 *  Real-time Speech Recognition
-*  Supports English and Hindi (auto-detect)
-*  Automatic Translation (EN ↔ HI)
+*  **Multi-Language Support**: English, Hindi, Kannada, Telugu, Tamil, Marathi, Gujarati, Bengali, Punjabi, Malayalam
+*  **Auto-Language Detection** based on script patterns
+*  **Multi-directional Translation** between all supported languages
 *  Indian Sign Language Rendering:
 
   * Prebuilt sentence GIFs
@@ -61,6 +62,25 @@ SignBridge is a Flask-based web application that translates spoken English or Hi
 * Google Speech API may return "Hinglish" instead of Devanagari
 * Short words may cause inaccurate language detection
 * Offline mode is limited to English and Sphinx capabilities
+
+---
+
+## 🌍 Supported Languages
+
+| Language | Script | Speech Recognition | Translation |
+|----------|--------|-------------------|-------------|
+| English | Latin | ✅ | ✅ |
+| Hindi (हिंदी) | Devanagari | ✅ | ✅ |
+| Kannada (ಕನ್ನಡ) | Kannada | ✅ | ✅ |
+| Telugu (తెలుగు) | Telugu | ✅ | ✅ |
+| Tamil (தமிழ்) | Tamil | ✅ | ✅ |
+| Marathi (मराठी) | Devanagari | ✅ | ✅ |
+| Gujarati (ગુજરાતી) | Gujarati | ✅ | ✅ |
+| Bengali (বাংলা) | Bengali | ✅ | ✅ |
+| Punjabi (ਪੰਜਾਬੀ) | Gurmukhi | ✅ | ✅ |
+| Malayalam (മലയാളം) | Malayalam | ✅ | ✅ |
+
+**Auto-Detection**: The system automatically detects the language based on the script used in the recognized text and provides translations in all supported languages.
 
 ---
 
